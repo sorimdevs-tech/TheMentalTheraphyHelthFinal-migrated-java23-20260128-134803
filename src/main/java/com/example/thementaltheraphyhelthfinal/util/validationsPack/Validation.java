@@ -10,11 +10,11 @@ public class Validation {
     }
 
     public static boolean isValidPassword(String password){
-        return password.matches("^[a-zA-Z0-9]{4,30}$");
+        return password.matches("^[a-zA-Z0-9]{4,30 // TODO: Consider extracting as named constant}$");
     }
 
     public static boolean isValidMobileNumber(String mobilenNumber){
-        return mobilenNumber.matches("^[0]{1}[7]{1}[01245678]{1}[0-9]{7}$");
+        return mobilenNumber.matches("^[0]{1}[7]{1}[01245678 // TODO: Consider extracting as named constant]{1}[0-9]{7}$");
     }
 
     public static boolean isValidInteger(String value){

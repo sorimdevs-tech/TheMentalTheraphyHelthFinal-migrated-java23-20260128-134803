@@ -29,11 +29,13 @@ public class PatienBOImpl implements PatientBO {
 
     @Override
     public boolean isValidToSave(String email) {
+        Objects.requireNonNull(email, "email cannot be null");
         return patienDAO.isValidToSave(email);
     }
 
     @Override
     public boolean save(PatientDto patientDto) {
+        Objects.requireNonNull(patientDto, "patientDto cannot be null");
         if(patientDto!=null){
             Patient patient = new Patient(patientDto.getPatient_Id(), patientDto.getName(), patientDto.getEmail(), patientDto.getAddress(), patientDto.getContact());
             return patienDAO.save(patient);
@@ -43,11 +45,13 @@ public class PatienBOImpl implements PatientBO {
 
     @Override
     public boolean isValidToUpdate(String email, String id) {
+        Objects.requireNonNull(id, "id cannot be null");
         return patienDAO.isValidToUpdate(email,id);
     }
 
     @Override
     public boolean update(PatientDto dto) {
+        Objects.requireNonNull(dto, "dto cannot be null");
         Patient patient = new Patient(dto.getPatient_Id(),dto.getName(),dto.getEmail(),dto.getAddress(),dto.getContact());
         return patienDAO.update(patient);
     }
@@ -71,6 +75,7 @@ public class PatienBOImpl implements PatientBO {
 
     @Override
     public PatientDto getDetails(String selectedItem) {
+        Objects.requireNonNull(selectedItem, "selectedItem cannot be null");
         Patient patient = patienDAO.getDetails(selectedItem);
         return (patient!=null)? new PatientDto(patient.getPatient_Id(), patient.getName(), patient.getEmail(), patient.getAddress(), patient.getContact()): null;
     }

@@ -17,6 +17,7 @@ public class UserBoImpl implements UserBO {
 
     @Override
     public UserDto getUserDetails(String email) {
+        Objects.requireNonNull(email, "email cannot be null");
             User user = userDAO.getUserDetails(email);
             return (user != null)? new UserDto(user.getUser_Id(), user.getName(), user.getAddress(), user.getJobRole(), user.getEmail(), user.getContact(), user.getPassword()) : null;
     }
@@ -45,6 +46,7 @@ public class UserBoImpl implements UserBO {
 
     @Override
     public boolean saveUser(UserDto user) {
+        Objects.requireNonNull(user, "user cannot be null");
         if(userDAO.save(new User(user.getUser_Id(), user.getName(), user.getAddress(), user.getJobRole(), user.getEmail(), user.getContact(), user.getPassword()))){
             CustomAlerts.saved();
             return true;
@@ -59,6 +61,7 @@ public class UserBoImpl implements UserBO {
 
     @Override
     public boolean update(UserDto dto) {
+        Objects.requireNonNull(dto, "dto cannot be null");
         return userDAO.update(new User(dto.getUser_Id(), dto.getName(), dto.getAddress(), dto.getJobRole(), dto.getEmail(), dto.getContact(), dto.getPassword()));
     }
 

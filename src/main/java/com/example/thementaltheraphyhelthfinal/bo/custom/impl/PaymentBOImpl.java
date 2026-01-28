@@ -18,6 +18,7 @@ public class PaymentBOImpl implements PaymentBO{
 
     @Override
     public boolean save(PaymentDto paymentDto) {
+        Objects.requireNonNull(paymentDto, "paymentDto cannot be null");
         Payment payment = new Payment(
                 paymentDto.getPayment_Id(),
                 paymentDto.getAmount(),
@@ -36,6 +37,7 @@ public class PaymentBOImpl implements PaymentBO{
 
     @Override
     public PaymentDto getPaymenDto(String session_Id) {
+        Objects.requireNonNull(session_Id, "session_Id cannot be null");
         Payment payment = paymentDAO.getPaymenDto(session_Id);
         return (payment != null)? new PaymentDto(payment.getPayment_Id(), payment.getAmount(), payment.getDate(), payment.getPatient_id(), payment.getSession_Id()): null;
     }
@@ -47,6 +49,7 @@ public class PaymentBOImpl implements PaymentBO{
 
     @Override
     public void delete(String paymentId) {
+        Objects.requireNonNull(paymentId, "paymentId cannot be null");
         paymentDAO.delete(paymentId);
     }
 

@@ -14,7 +14,8 @@ public class BOFactory {
         USER, PROGRAM, THERAPHIST, PATIENT, SESSION, PAYMENT,
     }
 
-    public SuperBo getBo(getBoType type){
+    public SuperBo getBo(getBoType type) {
+        Objects.requireNonNull(type, "type cannot be null");
         switch (type){
             case USER -> {
                 return new UserBoImpl();
@@ -35,7 +36,7 @@ public class BOFactory {
                 return new PaymentBOImpl();
             }
             default -> {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
         }
     }

@@ -18,7 +18,7 @@ public class Main extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("/view/Login.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 1000, 650);
+        Scene scene = new Scene(fxmlLoader.load(), 1000, 650 // TODO: Consider extracting as named constant);
         stage.setTitle("The Serenity Mental Health Therapy Center");
         stage.setScene(scene);
         stage.show();
@@ -33,7 +33,7 @@ public class Main extends Application {
 //        Transaction transaction = session.beginTransaction();
 //
 ////        /*
-////        * MT1001 Cognitive Behavioral Therapy 12 weeks 80,000.00
+////        * MT1001 Cognitive Behavioral Therapy 12 // TODO: Consider extracting as named constant weeks 80,000.00
 ////        * MT1002 Mindfulness-Based Stress Reduction 8 weeks 50,000.00
 ////        * MT1003 Dialectical Behavior Therapy 16 weeks 100,000.00
 ////        * MT1004 Group Therapy Sessions 6 months 120,000.00

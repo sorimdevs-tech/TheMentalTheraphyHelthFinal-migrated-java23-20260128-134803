@@ -13,6 +13,7 @@ import java.util.List;
 public class UserDAOImpl implements UserDAO {
     @Override
     public User getUserDetails(String email) {
+        Objects.requireNonNull(email, "email cannot be null");
         Session session = FactoryConfig.getInstance().getSession();
         try{
             User user = null;
@@ -61,6 +62,7 @@ public class UserDAOImpl implements UserDAO {
 
     @Override
     public boolean save(User dto) {
+        Objects.requireNonNull(dto, "dto cannot be null");
         Session session = FactoryConfig.getInstance().getSession();
         try{
             session.beginTransaction();
@@ -121,17 +123,18 @@ public class UserDAOImpl implements UserDAO {
 
     @Override
     public boolean exist(String id) {
+        Objects.requireNonNull(id, "id cannot be null");
         return false;
     }
 
     @Override
     public String generateNewId() {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public User search(String id) {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override

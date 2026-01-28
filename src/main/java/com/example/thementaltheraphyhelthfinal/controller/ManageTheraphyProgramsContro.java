@@ -64,6 +64,8 @@ public class ManageTheraphyProgramsContro implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        Objects.requireNonNull(resourceBundle, "resourceBundle cannot be null");
+        Objects.requireNonNull(url, "url cannot be null");
         colId.setCellValueFactory(new PropertyValueFactory<>("program_Id"));
         colName.setCellValueFactory(new PropertyValueFactory<>("name"));
         colDuration.setCellValueFactory(new PropertyValueFactory<>("duration"));

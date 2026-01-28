@@ -74,11 +74,13 @@ public class SessionBOImpl implements SessionBO {
 
     @Override
     public boolean delete(String id) {
+        Objects.requireNonNull(id, "id cannot be null");
         return sessionDAO.delete(id);
     }
 
     @Override
     public boolean save(TheraphySessionDto theraphySessionDto) {
+        Objects.requireNonNull(theraphySessionDto, "theraphySessionDto cannot be null");
         TheraphySession theraphySession = new TheraphySession(
                 theraphySessionDto.getSession_Id(),
                 theraphySessionDto.getDate(),

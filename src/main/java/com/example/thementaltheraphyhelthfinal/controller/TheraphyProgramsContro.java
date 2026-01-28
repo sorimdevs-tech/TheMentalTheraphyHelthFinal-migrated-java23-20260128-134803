@@ -92,6 +92,8 @@ public class TheraphyProgramsContro implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        Objects.requireNonNull(resourceBundle, "resourceBundle cannot be null");
+        Objects.requireNonNull(url, "url cannot be null");
         //DEFAULT TABLE
         colDefaultId.setCellValueFactory(new PropertyValueFactory<>("program_Id"));
         colDefaultName.setCellValueFactory(new PropertyValueFactory<>("name"));

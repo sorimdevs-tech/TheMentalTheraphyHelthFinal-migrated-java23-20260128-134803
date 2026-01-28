@@ -14,7 +14,8 @@ public class DAOFactory {
         USER, PROGRAM,THERAPIST, PATIENTS, SESSION, PAYMENT
     }
 
-    public SuperDAO getDAO(getDAOType type){
+    public SuperDAO getDAO(getDAOType type) {
+        Objects.requireNonNull(type, "type cannot be null");
         switch (type){
             case USER -> {
                 return new UserDAOImpl();
@@ -35,7 +36,7 @@ public class DAOFactory {
                 return new PaymentDAOImpl();
             }
             default -> {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
         }
     }

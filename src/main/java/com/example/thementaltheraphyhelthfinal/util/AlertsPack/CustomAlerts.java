@@ -31,11 +31,11 @@ public class CustomAlerts extends Alert {
     }
 
     public static void isNotValidPassword(){
-        new CustomAlerts(AlertType.WARNING,"Password must be between 4 to 30 characters,\ncontaining only letters and numbers.").show();
+        new CustomAlerts(AlertType.WARNING,"Password must be between 4 to 30 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant characters,\ncontaining only letters and numbers.").show();
     }
 
     public static void isNotValidMobileNumber(){
-        new CustomAlerts(AlertType.WARNING,"Enter a valid Sri Lankan mobile number (e.g., 0712345678).").show();
+        new CustomAlerts(AlertType.WARNING,"Enter a valid Sri Lankan mobile number (e.g., 0712345678 // TODO: Consider extracting as named constant).").show();
     }
 
     public static void isNotValidDouble(){

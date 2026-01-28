@@ -26,7 +26,7 @@ public class TherapistBOimpl implements TherapistBO {
             }
             return therapistDtos;
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
@@ -36,11 +36,13 @@ public class TherapistBOimpl implements TherapistBO {
 
     @Override
     public boolean delete(String id) {
+        Objects.requireNonNull(id, "id cannot be null");
         return therapistDAO.delete(id);
     }
 
     @Override
     public boolean save(TherapistDto dto) {
+        Objects.requireNonNull(dto, "dto cannot be null");
         TherapyProgram therapyProgram = new TherapyProgram(
                 dto.getProgramDto().getProgram_Id(),
                 dto.getProgramDto().getName(),
@@ -62,6 +64,7 @@ public class TherapistBOimpl implements TherapistBO {
 
     @Override
     public boolean isValidToSave(String email) {
+        Objects.requireNonNull(email, "email cannot be null");
         return therapistDAO.isValidToSave(email);
     }
 
@@ -98,6 +101,7 @@ public class TherapistBOimpl implements TherapistBO {
 
     @Override
     public TherapistDto getTherapistDetails(String selectedItem) {
+        Objects.requireNonNull(selectedItem, "selectedItem cannot be null");
         Therapist therapist = therapistDAO.getTherapistDetails(selectedItem);
         return (therapist!=null)?
                 new TherapistDto(
